@@ -1,4 +1,4 @@
-export function escalate144GlobesAcross12Shelves(g) {
+export function escalate192GlobesAcross16Shelves(g) {
   const shelves = [
     ["Alpine Clock-Mill","#bd3824","#1d7063","#82c6dc","#f9faf1"],
     ["Blossom Pagoda","#196f67","#ce3825","#ffbba9","#a8bd75"],

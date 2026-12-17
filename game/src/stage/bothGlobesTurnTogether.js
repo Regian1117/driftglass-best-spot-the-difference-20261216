@@ -30,11 +30,46 @@ export function bothGlobesTurnTogether(g) {
       y * tilt + forward * up
     ]
   }
+  const shoulder=(c,direction)=>{
+    c.save()
+    c.scale(direction,1)
+    c.lineCap="round"
+    const brass=c.createLinearGradient(126,-24,175,-8)
+    brass.addColorStop(0,"#c28228")
+    brass.addColorStop(.5,"#fff4a9")
+    brass.addColorStop(1,"#edac32")
+    c.beginPath()
+    c.moveTo(126,-1)
+    c.bezierCurveTo(151,-2,179,-12,164,-24)
+    c.lineWidth=8
+    c.strokeStyle="#603113"
+    c.stroke()
+    c.lineWidth=5
+    c.strokeStyle=brass
+    c.stroke()
+    c.beginPath()
+    c.moveTo(154,-30)
+    c.lineTo(172,-29)
+    c.lineTo(161,-16)
+    c.closePath()
+    c.fillStyle=brass
+    c.strokeStyle="#714018"
+    c.lineWidth=1.5
+    c.stroke()
+    c.fill()
+    c.restore()
+    c.font="bold 16px Georgia"
+    c.textAlign="center"
+    c.fillStyle="#fff3ae"
+    c.fillText(direction<0?"Q":"E",direction*140,-11)
+  }
   const dial=(c,x,copy)=>{
     const a = g.bearing
     const side = Math.cos(a * rad) >= 0 ? "FRONT" : "BACK"
     c.save()
     c.translate(x,487)
+    shoulder(c,-1)
+    shoulder(c,1)
     c.strokeStyle="#fbd577"
     c.beginPath()
     c.ellipse(0,-5,142,15,0,.35,Math.PI-.35)
@@ -58,7 +93,7 @@ export function bothGlobesTurnTogether(g) {
     c.fillText((copy?"TWIN COPY":"ORIGINAL")+" · "+side+" "+a+"°",0,-10)
     c.font="bold 11px Arial"
     c.fillStyle="#fff1be"
-    c.fillText("TURN [Q/E] · "+g.hidden.length+" ROUND BACK",0,26)
+    c.fillText("SPIN 360° [Q/E] · "+g.hidden.length+" ROUND BACK",0,27)
     c.restore()
   }
   const home=(a=0)=>{

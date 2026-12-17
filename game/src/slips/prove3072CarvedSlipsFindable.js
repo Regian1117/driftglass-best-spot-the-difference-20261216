@@ -1,4 +1,4 @@
-export function prove1728CarvedSlipsFindable(g) {
+export function prove3072CarvedSlipsFindable(g) {
   // The second facade uses its own right-handed local coordinates.
   const anchors = [
     ["stack",-105,180,9,23],

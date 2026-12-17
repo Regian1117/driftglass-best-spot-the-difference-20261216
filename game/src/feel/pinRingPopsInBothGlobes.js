@@ -54,20 +54,20 @@ export function pinRingPopsInBothGlobes(g) {
       c.font = "bold 12px Arial"
       c.fillStyle = "white"
       c.fillText(i+1,x-r*.76,y-r*.73+4)
-      if (side) {
-        const w=14+item.verb.length*7
-        const ty=y+r+8
-        const tx=[x,x-w*.65,x+w*.65,x-w,x+w].find(px=>Math.abs(px)+w/2<249 &&
-          g.visible.every(other=>other===item || Math.abs(other.x-px)>w/2+23 || Math.abs(other.y-ty)>34))
-        if (tx!==undefined) g.pill(c,tx,ty,w,16,"#fff5d2","#00523d",item.verb.toUpperCase())
-      }
-      if (pop>0 && side) {
-        const tx=165,ty=98+(1-pop)*8
-        g.pill(c,tx,ty,157,50,"#07573e","#fffbe1","")
-        g.text("+"+g.pop.points+" ×"+g.streak,tx,ty+8,28,"#fff9de","center",true)
-        g.pill(c,tx,ty+29,150,21,"#ffdd83","#543216",item.verb.toUpperCase()+" · "+new Set(g.pins.map(p=>p.kind)).size+" OF "+g.kinds.length)
-      }
     })
+    if (side===1 && g.pop?.life>0) {
+      const tx=165
+      const ty=98+(1-g.pop.life)*8
+      const metal=g.art.gradient(tx-81,ty,162,0,"#a9681b","#ffed92","#e5a32b")
+      const kinds=new Set(g.pins.map(item=>item.kind))
+      const ribbon=g.pop.item.verb.toUpperCase()+" · "+kinds.size+" OF "+g.kinds.length
+      const score="+"+g.pop.points+" ×"+g.streak
+      g.pill(c,tx,ty,162,54,metal,"#fffbe1","")
+      g.pill(c,tx,ty,156,48,"#07573e","#fffbe1","")
+      g.text(score,tx,ty+8,28,"#fff9de","center",true)
+      g.pill(c,tx,ty+29,156,24,metal,"#543216","")
+      g.pill(c,tx,ty+29,151,20,"#fff2c6","#543216",ribbon)
+    }
     c.restore()
   }
   g.pin = {add,tick,draw}

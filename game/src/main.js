@@ -1,8 +1,8 @@
 export function startDriftglass() {
   const g={keys:new Set(),hits:[],t:0,frozen:false}
   bothGlobesTurnTogether(g)
-  escalate144GlobesAcross12Shelves(g)
-  prove1728CarvedSlipsFindable(g)
+  escalate192GlobesAcross16Shelves(g)
+  prove3072CarvedSlipsFindable(g)
   deduceForgerFromCarveHabits(g)
   g.registry=buildWorldSculptureRegistry()
   const kindIds=g.kinds.map((_,i)=>i)
@@ -102,20 +102,20 @@ export function startDriftglass() {
   return g
 }
 import {runSnowGlobeHunt} from "./core/runSnowGlobeHunt.js"
+import {renderSnowGlobeScene} from "./scene/renderSnowGlobeScene.js"
 import {carveMiniatureDioramaWorld} from "./art/carveMiniatureDioramaWorld.js"
+import {bothGlobesTurnTogether} from "./stage/bothGlobesTurnTogether.js"
+import {slipsHideRoundTheBack} from "./stage/slipsHideRoundTheBack.js"
+import {snowDriftBuriesUnmarkedSlips} from "./stage/snowDriftBuriesUnmarkedSlips.js"
+import {shakeGlobesClearsSnow} from "./stage/shakeGlobesClearsSnow.js"
+import {deduceForgerFromCarveHabits} from "./slips/deduceForgerFromCarveHabits.js"
+import {prove3072CarvedSlipsFindable} from "./slips/prove3072CarvedSlipsFindable.js"
+import {escalate192GlobesAcross16Shelves} from "./slips/escalate192GlobesAcross16Shelves.js"
+import {pinRingPopsInBothGlobes} from "./feel/pinRingPopsInBothGlobes.js"
 import {synthesizeMusicBoxAndGlassChimes} from "./audio/synthesizeMusicBoxAndGlassChimes.js"
 import "./audio/glassChimeFoleyBank.js"
 import "./audio/musicBoxHarmonicScore.js"
 import {setTheCollectorsTable} from "./art/collectorTable.js"
-import {renderSnowGlobeScene} from "./scene/renderSnowGlobeScene.js"
-import {bothGlobesTurnTogether} from "./stage/bothGlobesTurnTogether.js"
-import {shakeGlobesClearsSnow} from "./stage/shakeGlobesClearsSnow.js"
-import {snowDriftBuriesUnmarkedSlips} from "./stage/snowDriftBuriesUnmarkedSlips.js"
-import {deduceForgerFromCarveHabits} from "./slips/deduceForgerFromCarveHabits.js"
-import {prove1728CarvedSlipsFindable} from "./slips/prove1728CarvedSlipsFindable.js"
-import {escalate144GlobesAcross12Shelves} from "./slips/escalate144GlobesAcross12Shelves.js"
-import {pinRingPopsInBothGlobes} from "./feel/pinRingPopsInBothGlobes.js"
-import {slipsHideRoundTheBack} from "./stage/slipsHideRoundTheBack.js"
 import {hintLampNarrowsWithoutPointing} from "./feel/hintLampNarrowsWithoutPointing.js"
 import {syncedBrassLoupeMagnifiesBoth} from "./feel/syncedBrassLoupeMagnifiesBoth.js"
 import {buildWorldSculptureRegistry} from "./worlds/worldSculptureRegistry.js"

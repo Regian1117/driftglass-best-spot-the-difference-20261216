@@ -61,7 +61,7 @@ export function snowDriftBuriesUnmarkedSlips(g) {
       const phase = t+f.phase
       const x = f.x + Math.sin(phase)* (7+gust*77)
       const y = 62+(f.y+t*f.speed+gust*440)%442+gust*56*Math.cos(phase*4)
-      if (x*x+(y-280)**2>215**2 || y>431) continue
+      if (x*x+(y-273)**2>207**2 || y>431) continue
       c.globalAlpha = .82+.17*Math.sin(phase)
       const radius=f.size*(1.22+.28*Math.cos(phase)+gust*.85)
       c.beginPath()
@@ -77,27 +77,47 @@ export function snowDriftBuriesUnmarkedSlips(g) {
     const item = g.buried || g.open[0]
     if (!side || !item?.visible || g.safe) return
     const fullness = Math.max(0,1-g.bury/(18-g.level.tier*2))
-    const height = 13+fullness**3*34
-    const base = item.y+20
+    const height=12+fullness**2*31
+    const crest=421-height
+    const drift=g.slide*.13
+    const tip=Math.min(155,Math.max(-130,item.x))
     c.save()
-    c.translate(g.slide*.24,0)
-    c.strokeStyle="#af4736"
-    c.lineWidth=1.6
-    c.setLineDash([3,4])
+    const ridge=()=>{
+      c.moveTo(-110,425)
+      c.bezierCurveTo(-70,429,tip-24,crest+10,tip,crest+9)
+      c.bezierCurveTo(33+drift,crest+5,83+drift,429,125,395)
+      c.quadraticCurveTo(154,383,188,362)
+    }
     c.beginPath()
-    c.moveTo(item.x,base+4)
-    c.quadraticCurveTo(item.x,426,0,440)
+    ridge()
+    c.bezierCurveTo(161,426,82,457,0,453)
+    c.quadraticCurveTo(-80,451,-110,425)
+    c.fillStyle=g.art.gradient(0,crest,0,460-crest,"#fffefaed",
+      pink?"#ffdae6d9":"#e1f5ffc9",pink?"#cd718f77":"#72a4bf88")
+    c.fill()
+    c.beginPath()
+    ridge()
+    c.strokeStyle="#fffefa"
+    c.lineWidth=3
     c.stroke()
-    c.fillStyle = pink ? "#d56a85" : "#9abac9"
+    for (let i=0;i<15;i++) {
+      const x=10+i*11
+      const y=418-x*x*.0016+Math.sin(t*2+i)*4
+      if (Math.hypot(x,y-273)>210) continue
+      c.fillStyle="#ffffff"
+      c.fillRect(x-2,y,5,1)
+      c.fillRect(x,y-2,1,5)
+    }
+    c.strokeStyle="#bd352d"
+    c.lineWidth=2
+    c.setLineDash([4,4])
     c.beginPath()
-    c.ellipse(item.x,base,32,7,0,0,7)
-    c.fill()
-    c.fillStyle = g.art.gradient(0,base-height,0,height+5,"#ffffff",pink?"#ffc6cf":"#fffefa",pink?"#d57994":"#94bfd5")
-    c.beginPath()
-    c.moveTo(item.x-34,base)
-    c.bezierCurveTo(item.x-20,base-height*1.5,item.x+21,base-height*1.3,item.x+34,base)
-    c.quadraticCurveTo(item.x,base+9,item.x-34,base)
-    c.fill()
+    c.moveTo(item.x,item.y+16)
+    c.quadraticCurveTo(tip,416,tip*.55,431)
+    c.stroke()
+    if (g.buried===item) {
+      g.art.ellipse(item.x,item.y+5,28,23,pink?"#ffd3df":"#ebf8ff")
+    }
     c.restore()
   }
   const warning=c=>{
