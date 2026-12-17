@@ -1,0 +1,6 @@
+[
+  {"name":"1-hero","query":"?shot=1&seed=1"},
+  {"name":"2-back","query":"?shot=2&seed=2"},
+  {"name":"3-shelf","query":"?shot=3&seed=3"},
+  {"name":"4-clear","query":"?shot=4&seed=4"}
+]
