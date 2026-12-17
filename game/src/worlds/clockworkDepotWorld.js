@@ -1,148 +1,100 @@
 export function sculptClockworkDepotWorld(kit) {
-  const shelf = 14
-  const root = new T.Group()
-  root.userData.shelf = shelf; const [wall, roof, trim, accent, fur] = 'bd774b 34505b 573935 d44924 c58c42'.split(' ').map(c => '#' + c)
-  const gold = '#efb94e', dark = '#382d39', light = '#fff1ce'
-  const materials = new Map()
-  const mesh = (parent, geometry, color, x, y, z) => {
-    if (!materials.has(color)) materials.set(color, new T.MeshStandardMaterial({
-      color, roughness: .66, metalness: color === gold ? .48 : .08
-    }))
-    const m = new T.Mesh(geometry, materials.get(color))
-    m.position.set(x,y,z); m.castShadow = m.receiveShadow = true
-    parent.add(m); return m
+  const {
+    anchors, B, O, L, each, sides, mark, vessel, artisan, animal,
+    wood, gold, cream, ink, roof, leaf, sky, ground, water, accent
+  } = workshop(kit)
+  const copper = 0xb66338
+  const brass = 0xdba548
+  const steel = 0x394657
+
+  // Riveted engine shed
+  B(-.19, .91, -.46, 1.71, 1.36, .88, copper)
+  O(-.19, 1.57, -.46, 1.83, .77, .97, steel)
+  each(7, i => {
+    const x = -.98 + i * .26
+    B(x, .93, .01, .07, 1.34, .08, brass)
+    B(x, 1.42, .06, .18, .23, .05, sky)
+    each(5, k => {
+      O(x, .38 + k * .27, .09, .055, .055, .06, ink)
+    })
+  })
+  B(-.19, 1.6, .07, 1.86, .09, .11, brass)
+
+  const gear = (x, y, radius, teeth, metal, phase) => {
+    const d = radius * 2
+    O(x, y, .15, d, d, .16, metal)
+    O(x, y, .22, d * .76, d * .76, .07, steel)
+    each(teeth, (i, angle) => {
+      const a = angle + phase
+      const u = x + radius * Math.cos(a)
+      const v = y + radius * Math.sin(a)
+      B(u, v, .15, .11, .084, .15, metal, a)
+      if (i % 3 === 0) L(x, y, u, v, .27, .047, metal)
+    })
+    O(x, y, .3, .16, .16, .11, brass)
   }
-  const box = (p,c,x,y,z,w,h,d,a=0) => { const m = mesh(p,new T.BoxGeometry(w,h,d),c,x,y,z); m.rotation.z = a; return m }
-  const drum = (p,c,x,y,z,r,h,t=r,n=12) =>
-    mesh(p,new T.CylinderGeometry(t,r,h,n),c,x,y,z)
-  const ball = (p,c,x,y,z,r,h=r,d=r) => { const m = mesh(p,new T.SphereGeometry(1,12,8),c,x,y,z); m.scale.set(r,h,d); return m }
-  const ring = (p,c,x,y,z,r,b=.035) => mesh(p,new T.TorusGeometry(r,b,6,24),c,x,y,z)
-  const sides = [-1,1]
-  const anchors = new Map(); const at = (key,x,y,z) => {
-    const g = new T.Group()
-    g.position.set(x,y,z); g.name = g.userData.anchor = key
-    anchors.set(key,g); root.add(g)
-    return g
+  gear(-.58, 1, .4, 15, brass, 0)
+  gear(.14, 1.08, .27, 9, copper, .35)
+
+  // Track, tender and boiler
+  each(13, i => {
+    B(-1.14 + i * .19, .25, .78, .1, .07, .61, wood)
+  })
+  sides(j => B(0, .31, .78 + .2 * j, 2.37, .06, .05, steel))
+  B(-.64, .58, .78, .67, .38, .44, steel)
+  O(-.64, .78, .78, .59, .19, .41, ink)
+  O(.26, .69, .78, 1.11, .51, .49, copper)
+  B(-.12, .89, .78, .34, .56, .46, steel)
+  B(-.12, 1.19, .78, .45, .07, .54, brass)
+  each(5, i => {
+    const x = -.86 + i * .34
+    O(x, .47, 1.02, .31, .31, .09, ink)
+    O(x, .47, 1.08, .18, .18, .06, brass)
+  })
+  each(13, i => {
+    const a = i * Math.PI / 12
+    B(.83 + .41 * Math.cos(a), .63 + .79 * Math.sin(a), .33, .14, .23, .18, steel, a)
+  })
+  B(1.1, 1.29, -.19, .08, 2.08, .08, steel)
+  L(1.1, 2.16, .68, 2.37, -.19, .1, accent)
+
+  const gauge = (b, o, c) => {
+    o(0, 0, 1, 1, brass)
+    o(0, 0, .78, .78, c, .1)
+    b(.09, .1, .08, .45, ink, .21, .2, -.7)
   }
-  drum(root,trim,0,-.11,0,2.54,.22,2.48,32)
-  drum(root,wall,0,.01,0,2.46,.06,2.46,32)
-  box(root,wall,0,.86,-.55,2.31,1.64,1.35)
-  for(const s of sides){
-    box(root,trim,s*.96,.85,.15,.11,1.64,.12)
-    box(root,dark,s*.66,.94,.15,.38,.55,.05)
-    box(root,gold,s*.66,.94,.19,.045,.55,.046)
+  const piston = (b, o, c) => {
+    b(0, 0, .54, .84, c)
+    sides(j => b(0, .37 * j, .75, .15, brass, .1))
+    o(0, 0, .21, .21, ink, .19)
   }
-  const gable=at('gable',0,1.68,-.55)
-  for(const s of sides) box(gable,roof,s*.65,.24,0,1.47,.14,1.85,-s*.38)
-  const stack=at('stack',.39,1.73,.32)
-  for(let i=0;i<2;i++){
-    const r=i?.219:.32,x=i*.598
-    ring(stack,i?trim:gold,x,0,0,r,.061)
-    ball(stack,gold,x,0,0,.084)
-    for(let j=0;j<12;j++){
-      const a=(j+i*.5)*Math.PI/6
-      box(stack,gold,x+r*Math.cos(a),r*Math.sin(a),0,.163,.073,.09,a)
-      if(j%3===0) box(stack,trim,x,0,0,r*2,.051,.056,a)
-    }
+  const driver = (b, o, c) => {
+    o(0, -.18, .58, .63, c)
+    o(0, .19, .51, .46, cream)
+    b(0, .41, .64, .17, c, .1)
+    sides(j => o(.11 * j, .19, .09, .11, ink, .17))
   }
-  const g=at('gate',-.37,.21,1.29)
-  box(g,dark,0,0,0,1.84,.131,.65)
-  for(const s of sides){
-    box(g,roof,0,.32,s*.305,1.84,.061,.061)
-    for(let i=0;i<8;i++) box(g,roof,i*.223-.78,.16,s*.305,.051,.39,.054,i%2?.61:-.61)
-  }
-  const flue=at('flue',-.76,2.37,-.58)
-  drum(flue,dark,0,0,0,.173,1,.134)
-  drum(flue,gold,0,.46,0,.17,.19,.248)
-  const spire=at('spire',.61,2.39,-.58)
-  ball(spire,gold,0,0,0,.28,.42,.28)
-  const vane=at('vane',.61,2.87,-.58)
-  ring(vane,accent,0,0,0,.186)
-  box(vane,accent,0,0,0,.44,.047,.059)
-  const pendant=at('pendant',1.39,.47,.03)
-  drum(pendant,roof,0,0,0,.39,1.16).rotation.x=1.57
-  ring(pendant,gold,0,0,.59,.31)
-  const tree=at('tree',-1.65,.04,-1.08)
-  drum(tree,trim,0,.38,0,.1,.76)
-  for(let i=0;i<3;i++) drum(tree,'#32756b',0,.68+i*.31,0,.48-i*.084,.79,0,7)
-  const parcel=at('parcel',1.83,.21,-.66)
-  box(parcel,gold,0,0,0,.5,.34,.39)
-  box(parcel,gold,0,0,0,.08,.36,.41)
-  const cask=at('cask',1.23,.32,-1.46)
-  drum(cask,roof,0,0,0,.24,.55)
-  for(const s of sides) drum(cask,dark,0,s*.18,0,.25,.055)
-  const urn=at('urn',-.17,.26,1.96)
-  ball(urn,gold,0,0,0,.16,.21,.16)
-  drum(urn,trim,0,.195,0,.12,.07,.08)
-  const dial = at('dial',-.61,1.67,.26)
-  ball(dial,light,0,0,0,.29,.29,.055)
-  ring(dial,gold,0,0,.04,.29)
-  for(let i=0;i<12;i++){
-    const a=i*Math.PI/6
-    box(dial,roof,.23*Math.sin(a),.23*Math.cos(a),.06,.028,.057,.025,-a)
-  }
-  box(dial,dark,.05,.07,.08,.035,.21,.03,-.62)
-  box(dial,dark,-.06,.01,.09,.15,.035,.03)
-  const awning = at('awning',0,1.23,.56)
-  for(let i=-3;i<=3;i++){
-    box(awning,i%2?accent:roof,i*.18,0,0,.18,.075,.58).rotation.x=.24
-    ball(awning,gold,i*.18,-.069,.298,.044)
-  }
-  const post = at('post',1.65,.04,.96); drum(post,trim,0,.54,0,.066,1.08)
-  drum(post,gold,0,.14,0,.135,.25,.09)
-  const lamp = at('lamp',1.65,1.21,.96); drum(lamp,'#ffda77',0,0,0,.136,.27,.16,6)
-  drum(lamp,roof,0,.2,0,.21,.15,.04,6)
-  const banner = at('banner',-1.85,1.24,.38); drum(banner,trim,0,-.36,0,.035,1.68)
-  box(banner,accent,.33,.26,0,.84,.167,.085,.51)
-  ball(banner,light,.61,.42,0,.075)
-  const sign = at('sign',-.93,.52,1.76)
-  box(sign,trim,0,-.24,0,.07,.51,.07)
-  box(sign,roof,0,0,0,.62,.24,.09)
-  box(sign,gold,0,0,.06,.36,.04,.03)
-  box(sign,gold,.16,.015,.06,.13,.08,.04,-.6)
-  const baker = at('baker',.53,.05,1.73)
-  for(const s of sides){
-    box(baker,dark,s*.077,.08,0,.102,.16,.16)
-    ball(baker,accent,s*.17,.31,0,.065,.13,.07)
-  }
-  drum(baker,accent,0,.285,0,.19,.31,.12)
-  ball(baker,'#edb58a',0,.55,0,.153)
-  for(const s of sides) ball(baker,dark,s*.055,.56,.14,.018)
-  drum(baker,roof,0,.694,0,.19,.13,.164)
-  box(baker,dark,0,.65,.135,.24,.041,.17)
-  const fox = at('fox',1.03,.05,1.64)
-  ball(fox,fur,0,.18,-.05,.132,.14,.22)
-  box(fox,gold,0,.31,.102,.28,.24,.24)
-  for(const s of sides) drum(fox,fur,s*.087,.458,.09,.063,.14,0,5)
-  ball(fox,roof,0,.276,.25,.041)
-  for(const s of sides) ball(fox,dark,s*.054,.32,.216,.02)
-  const pot = at('pot',-1.55,.05,1.22); drum(pot,accent,0,.152,0,.125,.3,.19)
-  for(let i=-1;i<=1;i++) ball(pot,'#509388',i*.096,.37,0,.075,.17,.069).rotation.z=-i*.58
-  for(const [key,g] of anchors){
-    const changes = kit.mutations ?? kit.changes ?? kit; const mode = String(changes.get?.(key) ?? changes[key] ?? '').toLowerCase()
-    if(!mode || mode==='false' || mode==='normal') continue
-    const bounds = new T.Box3().setFromObject(g); const center = bounds.getCenter(new T.Vector3()).sub(g.position)
-    const size = bounds.getSize(new T.Vector3()); const radius = Math.max(size.x,size.y,size.z)*.44
-    if(mode.includes('tilted')) g.rotation.z=.56
-    else if(mode.includes('hollowed')){
-      g.clear()
-      ring(g,accent,center.x,center.y,center.z,radius,radius*.22)
-      ring(g,gold,center.x,center.y,center.z,radius*.78,radius*.08)
-    } else if(mode.includes('patterned')){
-      for(const s of [-1,0,1]){
-        const band = drum(g,s?dark:gold,center.x,center.y+s*size.y*.24,center.z,.56,size.y*.14)
-        band.scale.set(size.x,1,size.z)
-      }
-    } else {
-      const frost = mode.includes('frosted')
-      for(const child of g.children) child.material = new T.MeshStandardMaterial({color:frost?'#a0edff':'#fa408a'})
-      if(frost) ball(g,'#ffffff',center.x,center.y+size.y*.48,center.z,size.x*.57,.09,size.z*.57)
-      else g.scale.setScalar(1.32)
-    }
-  }
-  root.userData.anchorNames = [...anchors.keys()]
-  const parent = kit.root ?? kit.group ?? kit.scene ?? kit
-  if(parent.isObject3D) parent.add(root)
-  return root
+  mark('stack', -.91, 1.86, -.51, .57, steel, piston)
+  mark('dial', -.19, 1.77, .14, .38, cream, gauge)
+  mark('lamp', .72, .76, 1, .24, gold, gauge)
+  mark('awning', -.68, 1.61, .21, .23, copper, piston)
+  mark('post', 1.11, 2.17, -.06, .28, accent, gauge)
+  mark('vane', -.24, 2.13, -.49, .39, brass, piston)
+  mark('fox', -1.16, .46, .61, .27, roof, driver)
+  mark('tree', -1.21, .81, -.59, .52, leaf, piston)
+  mark('baker', -.49, 1.03, .86, .4, steel, driver)
+  mark('banner', .61, 1.67, .16, .28, accent, piston)
+  mark('pot', .89, .41, .98, .27, copper, piston)
+  mark('gate', .83, 1.32, .5, .28, sky, gauge)
+  mark('spire', .46, 1.96, -.65, .49, copper, piston)
+  mark('sign', -1.13, 1.19, .23, .32, cream, gauge)
+  mark('flue', .45, 1.08, .79, .41, ink, piston)
+  mark('parcel', -.31, .41, 1.26, .23, wood, piston)
+  mark('urn', 1.22, .56, -.36, .37, brass, piston)
+  mark('pendant', -.11, .96, 1.06, .21, sky, gauge)
+  mark('gable', .16, 1.47, .23, .23, gold, gauge)
+  mark('cask', -1.18, .47, -.09, .36, wood, piston)
+  return anchors
 }
-import * as T from 'three'
+
+import { workshop } from './worldSculptureRegistry.js'
